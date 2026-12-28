@@ -72,8 +72,14 @@ function step(dt){
   if(S.k>.992&&S.to>=1){held+=dt;if(!drag||held>.45){S.k=1;open()}}else held=0}
  else{snd('slide',0);if(state==='turn'&&!K.hot&&S.q>.86&&(wait+=dt)<6)return;S.q+=dt;S.k=1;while(ci<cue.length&&S.q>=cue[ci][0])cue[ci++][1]()}
  if(sound&&sound.ctx.state==='running')sound.tick()}
-/* 画不动就降分辨率；降到底还是动不了，换成照片 */
-let slow=0,n=0,acc=0,done=0;function watch(ms){if(document.hidden||ms>900)return;acc+=ms;if(++n<24)return;const a=acc/n;n=acc=0;if(state==='turn'&&S.q<6)return;if(a>26&&S.res>.42){S.res=Math.max(.42,S.res*(a>45?.7:.84));K.size();done=0}else if(a>130&&++slow>3){cancelAnimationFrame(raf);root.classList.add('still');go('sea')}}
+/* 画不动就降分辨率。要是比一开始没快多少，说明慢的不是像素（比如省电模式锁了 30 帧），那就恢复清晰；降到底还是动不了，换成照片 */
+let slow=0,n=0,acc=0,skip=6,prev=0,base=0,fixed=false;addEventListener('visibilitychange',()=>{skip=4});
+const setRes=r=>{S.res=r;K.size();skip=6};
+function watch(ms){if(document.hidden)return;if(skip>0){skip--;return}acc+=Math.min(ms,1500);if(++n<24&&(acc<1200||n<4))return;const a=acc/n;n=acc=0;if(state==='turn'&&S.q<6)return;
+ if(a<=26){prev=0;return}
+ if(prev&&a>prev*.9&&a<130){prev=0;fixed=true;if(a>base*.85)setRes(1);return}
+ if(S.res>.42&&!fixed){if(S.res===1)base=a;prev=a;setRes(Math.max(.42,S.res*.7));return}
+ if(a>130&&++slow>2){cancelAnimationFrame(raf);root.classList.add('still');go('sea')}}
 // 到了海边就锁在 60 帧，省电
 let raf=0,pt=0;function frame(t){raf=requestAnimationFrame(frame);const ms=pt?t-pt:16;if(state==='sea'&&ms<12.5)return;pt=t;watch(ms);step(Math.min(.07,ms/1e3));K.pose(S.k,S.q,S.t);K.draw()}
 addEventListener('resize',()=>K.size());window.__M={step,go,open,enter,ring,touch,when,get state(){return state},get sound(){return sound}};
