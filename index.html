@@ -18,7 +18,6 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-4.4 -.1 16.8 16.8%22%3E%3Crect x=%22-4.4%22 y=%22-.1%22 width=%2216.8%22 height=%2216.8%22 rx=%223.8%22 fill=%22%231c0f22%22/%3E%3Ccircle cx=%224%22 cy=%224.4%22 r=%225%22 fill=%22%23ff9d3c%22/%3E%3Cpath fill=%22%231c0f22%22 stroke=%22%231c0f22%22 stroke-width=%22.1%22 d=%22M1.8.3h4.4a.95.95 0 0 1 .95.95v4.68a.95.95 0 0 1-.95.95H4.78v.94h2.66a.16.16 0 0 1 .16.16v.84a.16.16 0 0 1-.16.16H5.05V16.06L4.87 16.22L4.9 16.22L3.49 15.28L3.48 15.27L3.48 14.93L3.13 14.76L3.14 14.75L4.12 14.27L4.12 13.93L3.18 13.47L3.17 13.46L3.56 13.27L3.56 12.93L2.97 12.64L2.95 12.63L2.95 12.53L2.97 12.52L3.48 12.27L3.48 11.93L2.97 11.68L2.95 11.67L2.95 11.3L2.96 11.29L3 11.27L3 11.06L3 11.05L4.6 10.27L4.6 9.93L2.96 9.13L2.95 9.12L2.95 8.98V8.98H.56a.16.16 0 0 1-.16-.16V7.98a.16.16 0 0 1 .16-.16h2.66v-.94H1.8a.95.95 0 0 1-.95-.95V1.25A.95.95 0 0 1 1.8.3zM2.32 1.42a.34.34 0 0 0-.34.34v.94a.34.34 0 0 0 .34.34h3.36a.34.34 0 0 0 .34-.34v-.94a.34.34 0 0 0-.34-.34zM2.32 4.14a.34.34 0 0 0-.34.34v.94a.34.34 0 0 0 .34.34h3.36a.34.34 0 0 0 .34-.34v-.94a.34.34 0 0 0-.34-.34z%22/%3E%3Cpath fill=%22%23ffe2b0%22 transform=%22translate(4 8.2) scale(.8) translate(-4 -8.2)%22 d=%22M0 0%22/%3E%3C/svg%3E">
 <link rel="preload" href="kw.5102fe4d.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="three.r170.min.js" as="script">
 <style>@font-face{font-family:KW;src:url(kw.5102fe4d.woff2) format("woff2");font-display:block}
 :root{color-scheme:dark;--ink:#fff2e2;--dim:rgba(255,236,216,.82);--gold:#ffc873;--sans:-apple-system,"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;--serif:KW,"Songti SC","Noto Serif CJK SC",SimSun,serif;--pad:max(26px,env(safe-area-inset-left))}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -27,9 +26,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:2px solid var(--gold);outline-offset:5px;border-radius:6px}
 #c{position:fixed;left:0;top:0;right:0;bottom:0;width:100%;height:100%;display:block;touch-action:none;opacity:0}
 .on #c{opacity:1}[data-at=lock] #c{cursor:grab}.drag #c{cursor:grabbing}
-#wait{position:fixed;left:50%;top:50%;height:min(34vh,240px);transform:translate(-50%,-50%);fill:none;stroke:#8a6a55;stroke-width:.05;animation:breathe 2.4s ease-in-out infinite;transition:opacity .35s}
-.on #wait{opacity:0;animation:none;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
-@keyframes breathe{50%{opacity:.35}}
+#wait{position:fixed;left:50%;top:50%;height:min(38vh,280px);transform:translate(-50%,-50%);fill:none;overflow:visible;transition:opacity .5s}
+#wait .all{fill:rgba(255,200,115,0);stroke:rgba(255,214,160,.16);stroke-width:.05;transition:fill 1.1s ease-in-out}
+#wait g{stroke:var(--gold);stroke-width:.075;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1.002;stroke-dashoffset:calc(1.002 - 1.002*var(--p,0));transition:stroke-dashoffset .45s linear;filter:drop-shadow(0 0 .22px rgba(255,170,80,.8))}
+.cut #wait .all{fill:rgba(255,200,115,.16)}
+.on #wait{opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
 #lock{position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
 .on[data-at=lock] #lock{opacity:1;visibility:visible;transition:opacity .9s 1.3s,visibility 0s}
 #lock button{pointer-events:auto}
@@ -72,9 +73,10 @@ h1{font-size:clamp(28px,7.4vh,60px)}#sea p{font-size:clamp(14px,2.3vh,18px);marg
 .still #c,.still #wait{display:none}.still body{background:#2a1220 url(tall.jpg) 50% 50%/cover}
 @media (min-aspect-ratio:95/100){.still body{background-image:url(wide.jpg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important}}</style>
+<script>var T3=function(){var n=690604;function get(){return fetch('three.r170.min.js').then(function(r){if(!r.ok)throw 0;if(!r.body||!r.body.getReader)return r.blob();var d=r.body.getReader(),a=[],g=0;function f(){return d.read().then(function(x){if(x.done)return new Blob(a,{type:'text/javascript'});a.push(x.value);g+=x.value.length;document.documentElement.style.setProperty('--p',Math.min(1,g/n).toFixed(3));return f()})}return f()})}return get().catch(get)}()</script>
 </head>
 <body>
-<svg id="wait" viewBox="0 0 8 16.6" aria-hidden="true"><path d="M1.8.3h4.4a.95.95 0 0 1 .95.95v4.68a.95.95 0 0 1-.95.95H4.78v.94h2.66a.16.16 0 0 1 .16.16v.84a.16.16 0 0 1-.16.16H5.05V16.06L4.87 16.22L4.9 16.22L3.49 15.28L3.48 15.27L3.48 14.93L3.13 14.76L3.14 14.75L4.12 14.27L4.12 13.93L3.18 13.47L3.17 13.46L3.56 13.27L3.56 12.93L2.97 12.64L2.95 12.63L2.95 12.53L2.97 12.52L3.48 12.27L3.48 11.93L2.97 11.68L2.95 11.67L2.95 11.3L2.96 11.29L3 11.27L3 11.06L3 11.05L4.6 10.27L4.6 9.93L2.96 9.13L2.95 9.12L2.95 8.98V8.98H.56a.16.16 0 0 1-.16-.16V7.98a.16.16 0 0 1 .16-.16h2.66v-.94H1.8a.95.95 0 0 1-.95-.95V1.25A.95.95 0 0 1 1.8.3zM2.32 1.42a.34.34 0 0 0-.34.34v.94a.34.34 0 0 0 .34.34h3.36a.34.34 0 0 0 .34-.34v-.94a.34.34 0 0 0-.34-.34zM2.32 4.14a.34.34 0 0 0-.34.34v.94a.34.34 0 0 0 .34.34h3.36a.34.34 0 0 0 .34-.34v-.94a.34.34 0 0 0-.34-.34z"/></svg>
+<svg id="wait" viewBox="-.2 0 8.4 16.6" aria-hidden="true"><path class="all" d="M1.8.3h4.4a.95.95 0 0 1 .95.95v4.68a.95.95 0 0 1-.95.95H4.78v.94h2.66a.16.16 0 0 1 .16.16v.84a.16.16 0 0 1-.16.16H5.05V16.06L4.87 16.22L4.9 16.22L3.49 15.28L3.48 15.27L3.48 14.93L3.13 14.76L3.14 14.75L4.12 14.27L4.12 13.93L3.18 13.47L3.17 13.46L3.56 13.27L3.56 12.93L2.97 12.64L2.95 12.63L2.95 12.53L2.97 12.52L3.48 12.27L3.48 11.93L2.97 11.68L2.95 11.67L2.95 11.3L2.96 11.29L3 11.27L3 11.06L3 11.05L4.6 10.27L4.6 9.93L2.96 9.13L2.95 9.12L2.95 8.98V8.98H.56a.16.16 0 0 1-.16-.16V7.98a.16.16 0 0 1 .16-.16h2.66v-.94H1.8a.95.95 0 0 1-.95-.95V1.25A.95.95 0 0 1 1.8.3zM2.32 1.42a.34.34 0 0 0-.34.34v.94a.34.34 0 0 0 .34.34h3.36a.34.34 0 0 0 .34-.34v-.94a.34.34 0 0 0-.34-.34zM2.32 4.14a.34.34 0 0 0-.34.34v.94a.34.34 0 0 0 .34.34h3.36a.34.34 0 0 0 .34-.34v-.94a.34.34 0 0 0-.34-.34z"/><g><path pathLength="1" d="M1.8.3h4.4a.95.95 0 0 1 .95.95v4.68a.95.95 0 0 1-.95.95H4.78v.94h2.66a.16.16 0 0 1 .16.16v.84a.16.16 0 0 1-.16.16H5.05V16.06L4.87 16.22L4.9 16.22L3.49 15.28L3.48 15.27L3.48 14.93L3.13 14.76L3.14 14.75L4.12 14.27L4.12 13.93L3.18 13.47L3.17 13.46L3.56 13.27L3.56 12.93L2.97 12.64L2.95 12.63L2.95 12.53L2.97 12.52L3.48 12.27L3.48 11.93L2.97 11.68L2.95 11.67L2.95 11.3L2.96 11.29L3 11.27L3 11.06L3 11.05L4.6 10.27L4.6 9.93L2.96 9.13L2.95 9.12L2.95 8.98V8.98H.56a.16.16 0 0 1-.16-.16V7.98a.16.16 0 0 1 .16-.16h2.66v-.94H1.8a.95.95 0 0 1-.95-.95V1.25A.95.95 0 0 1 1.8.3z"/><path pathLength="1" d="M2.32 1.42a.34.34 0 0 0-.34.34v.94a.34.34 0 0 0 .34.34h3.36a.34.34 0 0 0 .34-.34v-.94a.34.34 0 0 0-.34-.34z"/><path pathLength="1" d="M2.32 4.14a.34.34 0 0 0-.34.34v.94a.34.34 0 0 0 .34.34h3.36a.34.34 0 0 0 .34-.34v-.94a.34.34 0 0 0-.34-.34z"/></g></svg>
 <canvas id="c" aria-hidden="true"></canvas>
 <div id="lock">
 <button id="push" type="button"><i class="ar" aria-hidden="true"></i><span>把钥匙推进去</span></button>
@@ -86,8 +88,8 @@ h1{font-size:clamp(28px,7.4vh,60px)}#sea p{font-size:clamp(14px,2.3vh,18px);marg
 </main>
 <button id="mute" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.4V5.6L7.4 9.5z"/><path class="w" d="M15.4 9.2a4 4 0 0 1 0 5.6M17.9 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M15.8 9.6l4.8 4.8M20.6 9.6l-4.8 4.8"/></svg></button>
 <noscript><style>#wait{display:none}#sea,#sea *{visibility:visible!important;opacity:1!important}</style></noscript>
-<script src="three.r170.min.js"></script>
 <script>
+function boot(){
 // 着色器公用片段：摄影棚灯光、清晨的天、雾
 window.GLSL={
 hash:`
@@ -178,8 +180,6 @@ vec3 dawnMetal(vec3 d){
   c+=vec3(.42,.17,.11)*smoothstep(.52,.80,a)*smoothstep(-.7,0.,y);
   return c;}
 `};
-</script>
-<script>
 (()=>{'use strict';try{
 const T=window.THREE,G=window.GLSL,$=s=>document.querySelector(s),OPT=window.__OPT||{};
 const V3=T.Vector3,PI=Math.PI,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,inv=(a,b,x)=>clamp((x-a)/(b-a)),smooth=t=>t*t*(3-2*t),smoother=t=>t*t*t*(t*(t*6-15)+10),out=(t,p=3)=>1-Math.pow(1-t,p),inout=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,back=t=>{const c=1.25;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
@@ -458,8 +458,6 @@ window.K={S,pose,draw,size,warm,fit(){layout();place()},hot:false,pins,cam,tipAt
 document.documentElement.dataset.ready=1;
 }catch(e){console.warn('三维画不了，换成照片：'+(e&&e.message||e));document.documentElement.dataset.err=1}
 })();
-</script>
-<script>
 // 全部现场合成，没有音频文件。塔越高，音越低：Y 宫、S 商、L 角、K 徵、E 羽
 window.SOUND=ctx=>{'use strict';
 const AC=ctx,R=AC.sampleRate,now=()=>AC.currentTime,G=(v=1,to)=>{const g=AC.createGain();g.gain.value=v;to&&g.connect(to);return g},F=(type,f,q=.7,to)=>{const b=AC.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q;to&&b.connect(to);return b};
@@ -497,8 +495,6 @@ function dawn(){if(bed)return;const t=now();bed={g:G(1),n:0,next:t};bed.g.connec
 function tick(){if(!bed)return;const t=now();if(t>bed.next-.3){const first=bed.n===0;chord(bed.n%4,Math.max(t,bed.next),first?.030:.020,first?3.4:5,7,6);bed.n++;bed.next=Math.max(t,bed.next)+(first?10.4:12)}}
 function quiet(){if(!bed)return;const b=bed,t=now();bed=null;b.g.gain.setTargetAtTime(0,t,.35);b.sea.gain.cancelScheduledValues(t);b.sea.gain.setTargetAtTime(0,t,.35);setTimeout(()=>{try{b.src.stop()}catch{}b.g.disconnect();b.sea.disconnect()},2500)}
 let muted=false;return{ctx:AC,click,slide,clunk,turn,bell,drop,dawn,tick,quiet,get muted(){return muted},mute(m){muted=m;master.gain.setTargetAtTime(m?0:.9,now(),.05)}}};
-</script>
-<script>
 (()=>{'use strict';
 const root=document.documentElement,$=s=>document.querySelector(s),K=window.K,OPT=window.__OPT||{},clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const store=(a,k,v)=>{try{return v===undefined?a.getItem(k):a.setItem(k,v)}catch{return null}};
@@ -585,6 +581,8 @@ const direct=store(sessionStorage,'kw-in')==='1'||location.hash==='#in'||calm;
 if(direct){S.k=S.to=1;S.q=9;S.in=1;go('sea')}else go('lock');
 K.warm(direct).then(()=>{root.classList.add('on');if(OPT.still)return;raf=requestAnimationFrame(frame)});
 })();
+}
+T3.then(function(b){document.documentElement.classList.add('cut');var s=document.createElement('script');s.src=URL.createObjectURL(b);s.onload=s.onerror=boot;document.head.appendChild(s)},boot);
 </script>
 </body>
 </html>

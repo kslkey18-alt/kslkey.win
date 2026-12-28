@@ -6,10 +6,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:2px solid var(--gold);outline-offset:5px;border-radius:6px}
 #c{position:fixed;left:0;top:0;right:0;bottom:0;width:100%;height:100%;display:block;touch-action:none;opacity:0}
 .on #c{opacity:1}[data-at=lock] #c{cursor:grab}.drag #c{cursor:grabbing}
-/* 还没编好着色器之前，先看见钥匙的影子 */
-#wait{position:fixed;left:50%;top:50%;height:min(34vh,240px);transform:translate(-50%,-50%);fill:none;stroke:#8a6a55;stroke-width:.05;animation:breathe 2.4s ease-in-out infinite;transition:opacity .35s}
-.on #wait{opacity:0;animation:none;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
-@keyframes breathe{50%{opacity:.35}}
+/* 下载多少，钥匙就刻出来多少；刻完发亮，等三维画面接上 */
+#wait{position:fixed;left:50%;top:50%;height:min(38vh,280px);transform:translate(-50%,-50%);fill:none;overflow:visible;transition:opacity .5s}
+#wait .all{fill:rgba(255,200,115,0);stroke:rgba(255,214,160,.16);stroke-width:.05;transition:fill 1.1s ease-in-out}
+#wait g{stroke:var(--gold);stroke-width:.075;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1.002;stroke-dashoffset:calc(1.002 - 1.002*var(--p,0));transition:stroke-dashoffset .45s linear;filter:drop-shadow(0 0 .22px rgba(255,170,80,.8))}
+.cut #wait .all{fill:rgba(255,200,115,.16)}
+.on #wait{opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
 
 /* 锁前 */
 #lock{position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
